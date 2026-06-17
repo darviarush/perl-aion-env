@@ -2,6 +2,8 @@ package Aion::Env;
 
 use common::sense;
 
+our $VERSION = "0.1";
+
 use constant {};
 
 our %env = %{ -e '.env'? parse('.env'): () };
@@ -78,6 +80,10 @@ __END__
 
 Aion::Env - creates a constant associated with the value from .env
 
+=head1 VERSION
+
+0.1
+
 =head1 SYNOPSIS
 
 .env file:
@@ -138,7 +144,7 @@ Yaroslav O. Kosmina L<mailto:dart@cpan.org>
 
 =head1 LICENSE
 
-⚖ B<GPLv3>
+⚖ B<Perl5>
 
 =head1 COPYRIGHT
 

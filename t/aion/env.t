@@ -3,6 +3,10 @@ use common::sense; use open qw/:std :utf8/;  use Carp qw//; use Cwd qw//; use Fi
 # 
 # Aion::Env - создаёт константу связанную со значением из .env
 # 
+# # VERSION
+# 
+# 0.1
+# 
 # # SYNOPSIS
 # 
 # Файл .env:
@@ -64,7 +68,7 @@ local ($::_g0 = do {eval 'use Aion::Env NN_TEST => (nouname1 => 1, nouname2 => 2
 # 
 # # LICENSE
 # 
-# ⚖ **GPLv3**
+# ⚖ **Perl5**
 # 
 # # COPYRIGHT
 # 
