@@ -1,3 +1,4 @@
+[![Actions Status](https://github.com/darviarush/perl-aion-env/actions/workflows/test.yml/badge.svg)](https://github.com/darviarush/perl-aion-env/actions) [![GitHub Issues](https://img.shields.io/github/issues/darviarush/perl-aion-env?logo=perl)](https://github.com/darviarush/perl-aion-env/issues) [![MetaCPAN Release](https://badge.fury.io/pl/Aion-Env.svg)](https://metacpan.org/release/Aion-Env) [![Coverage](https://raw.githubusercontent.com/darviarush/perl-aion-env/master/doc/badges/total.svg)](https://fast2-matrix.cpantesters.org/?dist=Aion-Env+???)
 # NAME
 
 Aion::Env - создаёт константу связанную со значением из .env
