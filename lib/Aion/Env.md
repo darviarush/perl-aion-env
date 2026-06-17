@@ -1,4 +1,4 @@
-!ru:en
+!ru:en,badges
 # NAME
 
 Aion::Env - создаёт константу связанную со значением из .env
