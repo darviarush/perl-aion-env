@@ -93,12 +93,12 @@ Aion::Env - creates a constant associated with the value from .env
 		$ENV{UNI_TEST} = 30;
 	}
 	
-	use Aion::Types;
+	sub Int { sub { /^-?\d+$/ } }
 	
-	use Aion::Env BIN_TEST => (isa => Nat);
-	use Aion::Env OCT_TEST => (isa => Nat);
-	use Aion::Env UNI_TEST => (isa => Nat);
-	use Aion::Env BB_TEST => (isa => Bool, default => 1);
+	use Aion::Env BIN_TEST => (isa => Int);
+	use Aion::Env OCT_TEST => (isa => Int);
+	use Aion::Env UNI_TEST => (isa => Int);
+	use Aion::Env BB_TEST => (isa => Int, default => 1);
 	
 	BIN_TEST; # -> 10
 	OCT_TEST; # -> 1020
@@ -117,7 +117,7 @@ Constants are initialized from C<%ENV>, if there is no value there or it is C<un
 
 When parsing a file, a syntax error will result in an exception.
 
-The type of an environment variable can be checked using the C<isa> option.
+The type of an environment variable can be checked using the C<isa> option. It accepts a subroutine or object with the C<${}> operator overloaded. In this case, the value will be passed to C<$_>. If the object has a C<validate> method, like C<Aion::Type>, then it will be called with parameters: the value and name of the environment variable.
 
 It is recommended to name environment variables using the name of the module in which it is declared. For example, the package is C<Aion::Type>, then the names of the environment variables in it are C<AION_TYPE_*>.
 

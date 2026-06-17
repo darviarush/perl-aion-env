@@ -18,12 +18,12 @@ BEGIN {
 	$ENV{UNI_TEST} = 30;
 }
 
-use Aion::Types;
+sub Int { sub { /^-?\d+$/ } }
 
-use Aion::Env BIN_TEST => (isa => Nat);
-use Aion::Env OCT_TEST => (isa => Nat);
-use Aion::Env UNI_TEST => (isa => Nat);
-use Aion::Env BB_TEST => (isa => Bool, default => 1);
+use Aion::Env BIN_TEST => (isa => Int);
+use Aion::Env OCT_TEST => (isa => Int);
+use Aion::Env UNI_TEST => (isa => Int);
+use Aion::Env BB_TEST => (isa => Int, default => 1);
 
 local ($::_g0 = do {BIN_TEST;}, $::_e0 = do {10}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, 'BIN_TEST; # -> 10' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
 local ($::_g0 = do {OCT_TEST;}, $::_e0 = do {1020}); ::ok defined($::_g0) == defined($::_e0) && $::_g0 eq $::_e0, 'OCT_TEST; # -> 1020' or ::diag ::_struct_diff($::_g0, $::_e0); undef $::_g0; undef $::_e0;
@@ -43,7 +43,7 @@ local ($::_g0 = do {eval 'use Aion::Env NN_TEST => (nouname1 => 1, nouname2 => 2
 # 
 # При парсинге файла, ошибка синтаксиса приведёт к исключению.
 # 
-# Тип переменной окружения можно проверять с помощью опции `isa`.
+# Тип переменной окружения можно проверять с помощью опции `isa`. Она принимает подпрограмму или объект с перегруженным оператором `${}`. В этом случае значение будет передано в `$_`. Если объект имеет метод `validate`, как у `Aion::Type`, то будет вызван он с параметрами: значением и именем переменной окружения.
 # 
 # Рекомендуется называть переменные окружения используя название модуля в котором она объявлена. Например, пакет `Aion::Type`, тогда имена переменных окружения в нём – `AION_TYPE_*`.
 # 

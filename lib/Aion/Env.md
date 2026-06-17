@@ -18,10 +18,12 @@ BEGIN {
 	$ENV{UNI_TEST} = 30;
 }
 
-use Aion::Env BIN_TEST => (isa => Nat);
-use Aion::Env OCT_TEST => (isa => Nat);
-use Aion::Env UNI_TEST => (isa => Nat);
-use Aion::Env BB_TEST => (isa => Bool, default => 1);
+sub Int { sub { /^-?\d+$/ } }
+
+use Aion::Env BIN_TEST => (isa => Int);
+use Aion::Env OCT_TEST => (isa => Int);
+use Aion::Env UNI_TEST => (isa => Int);
+use Aion::Env BB_TEST => (isa => Int, default => 1);
 
 BIN_TEST; # -> 10
 OCT_TEST; # -> 1020
