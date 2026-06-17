@@ -64,7 +64,7 @@ Yaroslav O. Kosmina <dart@cpan.org>
 
 # LICENSE
 
-⚖ **GPLv3**
+⚖ **Perl5**
 
 # COPYRIGHT
 
