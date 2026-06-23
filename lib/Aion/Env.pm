@@ -2,7 +2,7 @@ package Aion::Env;
 
 use common::sense;
 
-our $VERSION = "0.1";
+our $VERSION = "0.2";
 
 use constant {};
 
@@ -82,7 +82,7 @@ Aion::Env - creates a constant associated with the value from .env
 
 =head1 VERSION
 
-0.1
+0.2
 
 =head1 SYNOPSIS
 
